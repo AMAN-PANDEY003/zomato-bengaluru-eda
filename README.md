@@ -27,7 +27,7 @@ Missing / Corrupted Values
 
 🛠️ Project Workflow
 
-1. Feature Selection & Renaming (Notebook.ipynb)
+1. Feature Selection & Renaming (zomato-bengaluru-eda.ipynb)
 	• Filtered out noisy or redundant columns (url, address, phone, dish_liked, reviews_list, menu_item, listed_in(city)).
 	• Standardized column names (cost_for_two, service_type, rating) for cleaner code.
 2. Data Cleaning & Type Conversion
