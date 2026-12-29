@@ -46,4 +46,4 @@ Missing / Corrupted Values
 📂 Dataset
 
 The raw dataset (zomato.csv, ~547 MB) exceeds GitHub's 100 MB file limit and is excluded via .gitignore. You can download it directly from Kaggle:
-• 🔗 Zomato Bangalore Restaurants Dataset (Kaggle)
+• 🔗 [Zomato Bangalore Restaurants Dataset (Kaggle)](https://kaggle.com)
