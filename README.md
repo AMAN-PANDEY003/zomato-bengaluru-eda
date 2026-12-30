@@ -3,7 +3,7 @@
 ## 📌 Project Overview
 An exploratory analysis of **51,700+ Zomato listings** in Bengaluru to examine how delivery options, table booking, location, dining format, and meal cost relate to customer ratings.
 
-* **Dataset Source:** [Zomato Bangalore Restaurants on Kaggle](https://kaggle.com) *(place `zomato.csv` in your local root folder to run)*
+* **Dataset Source:** [Zomato Bangalore Restaurants on Kaggle](https://www.kaggle.com/datasets/rishikeshkonapure/zomato) *(place `zomato.csv` in your local root folder to run)*
 * **Tools Used:** Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`), Jupyter Notebook
 
 ---
@@ -62,7 +62,7 @@ zomato-bengaluru-eda/
 ## 🚀 How to Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/AMAN-PANDEY003/zomato-bengaluru-eda
    ```
 2. Download `zomato.csv` from Kaggle into the root project folder.
 3. Install dependencies:
