@@ -1,49 +1,72 @@
-🍽️ Zomato Bengaluru Restaurants: Data Cleaning & EDA
+# 🍽️ Bengaluru Restaurant Ratings: Zomato EDA
 
+## 📌 Project Overview
+An exploratory analysis of **51,700+ Zomato listings** in Bengaluru to examine how delivery options, table booking, location, dining format, and meal cost relate to customer ratings.
 
+* **Dataset Source:** [Zomato Bangalore Restaurants on Kaggle](https://kaggle.com) *(place `zomato.csv` in your local root folder to run)*
+* **Tools Used:** Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`), Jupyter Notebook
 
+---
 
-An end-to-end Data Cleaning & Exploratory Data Analysis (EDA) project examining 51,717 restaurant listings across Bengaluru, India, to uncover what drives customer ratings, pricing patterns, and neighborhood dining trends.
+## 🧹 Data Cleaning & Preprocessing
+* **Feature Selection:** Kept 10 relevant columns and renamed `approx_cost(for two people)`, `listed_in(type)`, and `rate` for clarity.
+* **Deduplication:** Removed **16,706** duplicate rows, leaving **35,011** unique listings.
+* **Missing & Invalid Entries:** Dropped rows missing `rating`, `cost_for_two`, or `location`, filtered out `'NEW'` and `'-'` ratings, and imputed missing `rest_type` and `cuisines` as `'Unknown'` (**29,751** clean records).
+* **Formatting:** Converted ratings to `float`, stripped commas from `cost_for_two` to cast as `int`, and mapped `online_order` and `book_table` to binary (`1`/`0`).
 
-📊 At a Glance (Dataset Transformation)
+---
 
+## 📊 Key Findings & Visuals
 
-Metric	Raw Dataset	Cleaned Dataset
-Total Listings
-	51,717 rows	29,751 unique rows
-Features
-	17 columns	10 focused features
-Missing / Corrupted Values
-	~7,700+ nulls & text strings ('NEW', '-')	0 nulls (100% clean)
+### 1. Online Delivery vs. Table Booking Impact
+* Roughly **65% (19,277)** of restaurants support online delivery, while fewer than **20% (5,314)** offer table reservations.
+* Venues with **table booking** achieve a higher median rating (**4.2**) than those without (**3.7**).
 
-📊 At a Glance (Dataset Transformation)Export to Sheets
+### 2. Top Food Hubs in Bengaluru
+* Among neighborhoods with **100+ listings**, **Lavelle Road (4.18)**, **St. Marks Road (4.10)**, and **Koramangala 5th Block (4.10)** rank highest in average rating.
 
-🔍 Key Insights
+![Top 10 Bengaluru Food Hubs](images/barplot3.png)
 
-• 📱 Online Delivery vs. Table Booking: Roughly 65% of Bengaluru restaurants offer online delivery, while fewer than 20% offer table booking. However, restaurants with table booking achieve noticeably higher median ratings (4.2 vs. 3.7).
-• 📍 Volume vs. Quality by Neighborhood: BTM has the highest sheer volume of restaurants (driven by budget quick-service spots), whereas hubs like Lavelle Road (4.18), St. Marks Road (4.10), and Koramangala 5th Block (4.10) lead in customer ratings.
-• 🏪 Dining Formats: Quick Bites and Casual Dining dominate market share, while experience-driven venues like Cafes and Casual Dining, Bars earn stronger ratings.
-• 💰 Pricing & Top Chains: Meal costs for two are heavily right-skewed around a ₹500 median, and everyday cafe/bakery chains (Cafe Coffee Day, Onesta, Empire Restaurant) hold the largest outlet footprint across the city.
+### 3. Dining Formats & Service Types
+* **Quick Bites (9,492)** and **Casual Dining (7,153)** lead in restaurant count, while **Delivery** and **Dine-out** dominate service categories.
+* Sit-down experiences like **Casual Dining, Bar** and **Cafes** earn median ratings around **4.0+**, outperforming **Quick Bites** (~3.5–3.6).
 
-🛠️ Project Workflow
+![Top 10 Restaurant Types](images/barplot.png)
 
-1. Feature Selection & Renaming (zomato-bengaluru-eda.ipynb)
-	• Filtered out noisy or redundant columns (url, address, phone, dish_liked, reviews_list, menu_item, listed_in(city)).
-	• Standardized column names (cost_for_two, service_type, rating) for cleaner code.
-2. Data Cleaning & Type Conversion
-	• Dropped 16,706 duplicate entries.
-	• Removed rows missing critical target variables (rating, cost_for_two, location) and imputed minor missing text values (rest_type, cuisines) with 'Unknown'.
-	• Parsed text-formatted numbers ('4.1/5', 'NEW', '-', '1,200') into float and int types, and mapped binary columns (online_order, book_table) to 1 and 0.
-3. Exploratory Data Analysis (EDA)
-	• Built univariate and bivariate visualizations (countplots, histograms with KDE, horizontal bar charts, and sorted box plots) to answer key business questions.
+![Restaurant Service Types](images/barplot2.png)
 
-💻 Tech Stack
+### 4. Meal Cost Distribution
+* Approximate cost for two is right-skewed around a **₹500 median**, with most listings falling between **₹300 and ₹800**.
 
-• Language: Python 3
-• Libraries: pandas, numpy, matplotlib, seaborn
-• Environment: Jupyter Notebook / VS Code
+![Cost for Two Distribution](images/histplot.png)
 
-📂 Dataset
+---
 
-The raw dataset (zomato.csv, ~547 MB) exceeds GitHub's 100 MB file limit and is excluded via .gitignore. You can download it directly from Kaggle:
-• 🔗 [Zomato Bangalore Restaurants Dataset (Kaggle)](https://kaggle.com)
+## 📁 Repository Structure
+```text
+zomato-bengaluru-eda/
+├── images/
+│   ├── barplot.png
+│   ├── barplot2.png
+│   ├── barplot3.png
+│   └── histplot.png
+├── notebooks/
+│   └── zomato-bengaluru-eda.ipynb
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 🚀 How to Run Locally
+1. Clone the repository:
+   ```bash
+   git clone https://github.com
+   ```
+2. Download `zomato.csv` from Kaggle into the root project folder.
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Open `notebooks/zomato-bengaluru-eda.ipynb` and run all cells.
